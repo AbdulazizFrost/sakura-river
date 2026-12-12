@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1416">
+  <title>SAKURA — A Japanese River Journey</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <div id="vignette"></div>
+    </div>
+
+    <div id="loading">
+      <div class="loading-kanji">桜</div>
+      <div class="loading-bar"><span id="loading-fill"></span></div>
+      <div class="loading-text" id="loading-text">Preparing the river…</div>
+    </div>
+
+    <div id="title" class="hidden">
+      <div class="title-inner">
+        <div class="title-kanji">桜</div>
+        <h1>SAKURA</h1>
+        <p class="subtitle">A Japanese River Journey</p>
+        <div class="title-buttons">
+          <button class="btn primary" id="btn-start">START JOURNEY</button>
+          <button class="btn" id="btn-title-settings">SETTINGS</button>
+        </div>
+        <p class="title-hint">Headphones recommended · H hides the interface · R enters recording mode</p>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <button class="hud-btn" id="hud-camera" title="Camera mode (C)"><span class="hud-icon">◎</span><span class="hud-label" id="hud-camera-label">Follow</span></button>
+      <button class="hud-btn" id="hud-framing" title="Framing 16:9 / 9:16 (V)"><span class="hud-icon">▭</span><span class="hud-label" id="hud-framing-label">16:9</span></button>
+      <button class="hud-btn" id="hud-record" title="Recording mode (R)"><span class="hud-icon">●</span><span class="hud-label">Record</span></button>
+      <button class="hud-btn" id="hud-sound" title="Mute (M)"><span class="hud-icon" id="hud-sound-icon">♪</span></button>
+      <button class="hud-btn" id="hud-settings" title="Settings (Esc)"><span class="hud-icon">⚙</span></button>
+    </div>
+
+    <div id="settings" class="hidden" role="dialog" aria-label="Settings">
+      <div class="settings-head">
+        <div class="settings-title">Settings</div>
+        <button class="close-btn" id="settings-close" aria-label="Close">✕</button>
+      </div>
+      <div class="tabs" id="settings-tabs"></div>
+      <div class="settings-body" id="settings-body"></div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="fps" class="hidden"></div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
